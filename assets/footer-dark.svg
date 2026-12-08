@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="170" viewBox="0 0 1200 170" role="img" aria-labelledby="t d" fill="none">
+<title id="t">Research it. Plan it. Measure the risk. Then ship it.</title>
+<desc id="d">Abdur Razzaq, DevSecOps Engineer</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+.fade-up { animation: fade-up .9s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.fade-in { animation: fade-in 1s ease both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.pop { animation: pop .7s cubic-bezier(.2,.9,.3,1.25) both; transform-box: fill-box; transform-origin: center; }
+@keyframes pop { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: none; } }
+.draw { stroke-dasharray: 100; animation: draw 1.8s cubic-bezier(.4,0,.2,1) both; }
+@keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.grow { animation: grow 1s cubic-bezier(.2,.7,.2,1) both; transform-box: fill-box; transform-origin: left center; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+.ping { animation: ping 2.4s cubic-bezier(0,0,.2,1) infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ping { 0% { opacity: .55; transform: scale(1); } 80%, 100% { opacity: 0; transform: scale(2.6); } }
+.breathe { animation: breathe 3.2s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.blink { animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.spin { animation: spin 9s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.dash { stroke-dasharray: 4 8; animation: dash 1.2s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -12; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+@keyframes wave { to { transform: translateX(-600px); } } .w1 { animation: wave 14s linear infinite; } .w2 { animation: wave 9s linear infinite; } .w3 { animation: wave 21s linear infinite; }</style>
+
+<defs><linearGradient id="f-brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+<clipPath id="f-clip"><rect x="1" y="1" width="1198" height="168" rx="15"/></clipPath></defs>
+<rect x="0.5" y="0.5" width="1199.0" height="169.0" rx="16" fill="#0d1117" stroke="#30363d"/>
+
+<g clip-path="url(#f-clip)">
+<g class="w3"><path d="M0 112.0L20 114.1L40 116.1L60 117.9L80 119.4L100 120.7L120 121.5L140 121.9L160 121.9L180 121.5L200 120.7L220 119.4L240 117.9L260 116.1L280 114.1L300 112.0L320 109.9L340 107.9L360 106.1L380 104.6L400 103.3L420 102.5L440 102.1L460 102.1L480 102.5L500 103.3L520 104.6L540 106.1L560 107.9L580 109.9L600 112.0L620 114.1L640 116.1L660 117.9L680 119.4L700 120.7L720 121.5L740 121.9L760 121.9L780 121.5L800 120.7L820 119.4L840 117.9L860 116.1L880 114.1L900 112.0L920 109.9L940 107.9L960 106.1L980 104.6L1000 103.3L1020 102.5L1040 102.1L1060 102.1L1080 102.5L1100 103.3L1120 104.6L1140 106.1L1160 107.9L1180 109.9L1200 112.0L1220 114.1L1240 116.1L1260 117.9L1280 119.4L1300 120.7L1320 121.5L1340 121.9L1360 121.9L1380 121.5L1400 120.7L1420 119.4L1440 117.9L1460 116.1L1480 114.1L1500 112.0L1520 109.9L1540 107.9L1560 106.1L1580 104.6L1600 103.3L1620 102.5L1640 102.1L1660 102.1L1680 102.5L1700 103.3L1720 104.6L1740 106.1L1760 107.9L1780 109.9L1800 112.0L1820 114.1L1840 116.1L1860 117.9L1880 119.4L1900 120.7L1920 121.5L1940 121.9L1960 121.9L1980 121.5L2000 120.7L2020 119.4L2040 117.9L2060 116.1L2080 114.1L2100 112.0L2120 109.9L2140 107.9L2160 106.1L2180 104.6L2200 103.3L2220 102.5L2240 102.1L2260 102.1L2280 102.5L2300 103.3L2320 104.6L2340 106.1L2360 107.9L2380 109.9L2400 112.0L2400 170L0 170Z" fill="#a78bfa" fill-opacity="0.16"/></g>
+<g class="w1"><path d="M0 135.8L20 136.0L40 135.6L60 134.8L80 133.4L100 131.7L120 129.6L140 127.3L160 124.8L180 122.3L200 119.9L220 117.6L240 115.6L260 114.0L280 112.9L300 112.2L320 112.0L340 112.4L360 113.2L380 114.6L400 116.3L420 118.4L440 120.7L460 123.2L480 125.7L500 128.1L520 130.4L540 132.4L560 134.0L580 135.1L600 135.8L620 136.0L640 135.6L660 134.8L680 133.4L700 131.7L720 129.6L740 127.3L760 124.8L780 122.3L800 119.9L820 117.6L840 115.6L860 114.0L880 112.9L900 112.2L920 112.0L940 112.4L960 113.2L980 114.6L1000 116.3L1020 118.4L1040 120.7L1060 123.2L1080 125.7L1100 128.1L1120 130.4L1140 132.4L1160 134.0L1180 135.1L1200 135.8L1220 136.0L1240 135.6L1260 134.8L1280 133.4L1300 131.7L1320 129.6L1340 127.3L1360 124.8L1380 122.3L1400 119.9L1420 117.6L1440 115.6L1460 114.0L1480 112.9L1500 112.2L1520 112.0L1540 112.4L1560 113.2L1580 114.6L1600 116.3L1620 118.4L1640 120.7L1660 123.2L1680 125.7L1700 128.1L1720 130.4L1740 132.4L1760 134.0L1780 135.1L1800 135.8L1820 136.0L1840 135.6L1860 134.8L1880 133.4L1900 131.7L1920 129.6L1940 127.3L1960 124.8L1980 122.3L2000 119.9L2020 117.6L2040 115.6L2060 114.0L2080 112.9L2100 112.2L2120 112.0L2140 112.4L2160 113.2L2180 114.6L2200 116.3L2220 118.4L2240 120.7L2260 123.2L2280 125.7L2300 128.1L2320 130.4L2340 132.4L2360 134.0L2380 135.1L2400 135.8L2400 170L0 170Z" fill="#3b82f6" fill-opacity="0.18"/></g>
+<g class="w2"><path d="M0 142.1L20 140.6L40 139.0L60 137.3L80 135.7L100 134.1L120 132.8L140 131.6L160 130.8L180 130.2L200 130.0L220 130.1L240 130.6L260 131.4L280 132.5L300 133.9L320 135.4L340 137.0L360 138.7L380 140.3L400 141.9L420 143.2L440 144.4L460 145.2L480 145.8L500 146.0L520 145.9L540 145.4L560 144.6L580 143.5L600 142.1L620 140.6L640 139.0L660 137.3L680 135.7L700 134.1L720 132.8L740 131.6L760 130.8L780 130.2L800 130.0L820 130.1L840 130.6L860 131.4L880 132.5L900 133.9L920 135.4L940 137.0L960 138.7L980 140.3L1000 141.9L1020 143.2L1040 144.4L1060 145.2L1080 145.8L1100 146.0L1120 145.9L1140 145.4L1160 144.6L1180 143.5L1200 142.1L1220 140.6L1240 139.0L1260 137.3L1280 135.7L1300 134.1L1320 132.8L1340 131.6L1360 130.8L1380 130.2L1400 130.0L1420 130.1L1440 130.6L1460 131.4L1480 132.5L1500 133.9L1520 135.4L1540 137.0L1560 138.7L1580 140.3L1600 141.9L1620 143.2L1640 144.4L1660 145.2L1680 145.8L1700 146.0L1720 145.9L1740 145.4L1760 144.6L1780 143.5L1800 142.1L1820 140.6L1840 139.0L1860 137.3L1880 135.7L1900 134.1L1920 132.8L1940 131.6L1960 130.8L1980 130.2L2000 130.0L2020 130.1L2040 130.6L2060 131.4L2080 132.5L2100 133.9L2120 135.4L2140 137.0L2160 138.7L2180 140.3L2200 141.9L2220 143.2L2240 144.4L2260 145.2L2280 145.8L2300 146.0L2320 145.9L2340 145.4L2360 144.6L2380 143.5L2400 142.1L2400 170L0 170Z" fill="#22d3ee" fill-opacity="0.2"/></g>
+</g>
+<text class="fade-up" x="600.0" y="68" font-size="26" font-weight="800" text-anchor="middle" fill="url(#f-brand)">Research it. Plan it. Measure the risk. Then ship it.</text>
+<text class="fade-up" style="animation-delay:.2s" x="600.0" y="96" font-size="13.5" text-anchor="middle" fill="#9da7b3">Abdur Razzaq, DevSecOps Engineer</text>
+</svg>

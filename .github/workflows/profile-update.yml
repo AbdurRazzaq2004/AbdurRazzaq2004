@@ -1,0 +1,63 @@
+# Rebuilds the daily profile cards and publishes them to the orphan "output" branch (one commit, force-pushed).
+# Uses only this repository's own token; every action is pinned to a full commit SHA.
+name: profile-update
+
+on:
+  schedule:
+    - cron: "17 0 * * *"   # daily, 00:17 UTC
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: profile-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write   # push the output branch
+      actions: write    # keep this schedule enabled
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Render the daily cards
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/live_cards.py --out dist
+
+      - name: Render the snake
+        uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-dark.svg?color_snake=#a78bfa&color_dots=#1c2128,#0c3d80,#1f65c8,#4b9cf2,#a8d0fa
+            dist/snake-light.svg?color_snake=#7c3aed&color_dots=#ebeef2,#a4c9f4,#5a9cea,#1f6ad0,#0a3a7c
+
+      - name: Check the rendered cards
+        run: python3 scripts/check.py dist
+
+      - name: Publish to the output branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd dist
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Daily cards $(date -u +%Y-%m-%d)"
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c http.extraheader="AUTHORIZATION: basic $auth" push -q --force "https://github.com/${GITHUB_REPOSITORY}.git" HEAD:output
+
+      - name: Keep the schedule enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/profile-update.yml/enable"

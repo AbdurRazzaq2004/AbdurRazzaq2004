@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="462" viewBox="0 0 1200 462" role="img" aria-labelledby="t d" fill="none">
+<title id="t">MLOps, in practice: GPU infrastructure from data to a watched model.</title>
+<desc id="d">MLOps, in practice: GPU infrastructure from data to a watched model.. A loop: Data (DVC), Fine-tune (QLoRA with Unsloth), Evaluate (paired significance tests), Track (MLflow), Serve (Triton, OpenAI-compatible API), Observe (Evidently, Langfuse, Prometheus), around A100 + L4 GPU nodes. What I learned: A result counts only with a measured baseline, one change per run and a paired significance test. A headless server GPU driver can leave out a library the workload needs: I added only that one, pinned to the driver version. Size GPU and memory from a busy window of real usage, never from requests or a quiet day. Serving cost is part of the design: I priced 3-year serving options for a model. Learning now: LLM serving with vLLM and model evaluation.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+.fade-up { animation: fade-up .9s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.fade-in { animation: fade-in 1s ease both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.pop { animation: pop .7s cubic-bezier(.2,.9,.3,1.25) both; transform-box: fill-box; transform-origin: center; }
+@keyframes pop { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: none; } }
+.draw { stroke-dasharray: 100; animation: draw 1.8s cubic-bezier(.4,0,.2,1) both; }
+@keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.grow { animation: grow 1s cubic-bezier(.2,.7,.2,1) both; transform-box: fill-box; transform-origin: left center; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+.ping { animation: ping 2.4s cubic-bezier(0,0,.2,1) infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ping { 0% { opacity: .55; transform: scale(1); } 80%, 100% { opacity: 0; transform: scale(2.6); } }
+.breathe { animation: breathe 3.2s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.blink { animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.spin { animation: spin 9s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.dash { stroke-dasharray: 4 8; animation: dash 1.2s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -12; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+.orbit { animation: spin 12s linear infinite; }
+@keyframes act0 { 0% { opacity: 1; } 10.83%, 96.67% { opacity: 0; } 100% { opacity: 1; } } .act0 { animation: act0 12s ease-in-out infinite; }
+@keyframes act1 { 0%, 14.17% { opacity: 0; } 16.67% { opacity: 1; } 27.50%, 100% { opacity: 0; } } .act1 { animation: act1 12s ease-in-out infinite; }
+@keyframes act2 { 0%, 30.83% { opacity: 0; } 33.33% { opacity: 1; } 44.17%, 100% { opacity: 0; } } .act2 { animation: act2 12s ease-in-out infinite; }
+@keyframes act3 { 0%, 47.50% { opacity: 0; } 50.00% { opacity: 1; } 60.83%, 100% { opacity: 0; } } .act3 { animation: act3 12s ease-in-out infinite; }
+@keyframes act4 { 0%, 64.17% { opacity: 0; } 66.67% { opacity: 1; } 77.50%, 100% { opacity: 0; } } .act4 { animation: act4 12s ease-in-out infinite; }
+@keyframes act5 { 0%, 80.83% { opacity: 0; } 83.33% { opacity: 1; } 94.17%, 100% { opacity: 0; } } .act5 { animation: act5 12s ease-in-out infinite; }</style>
+
+<defs><linearGradient id="m-brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0891b2"/><stop offset=".5" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+<radialGradient id="m-core"><stop offset="0" stop-color="#7c3aed" stop-opacity=".30"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/></radialGradient><filter id="m-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<rect x="0.5" y="0.5" width="1199.0" height="461.0" rx="16" fill="#ffffff" stroke="#d0d7de"/>
+
+<circle class="fade-in" cx="372" cy="236" r="134" stroke="#d0d7de" stroke-width="2"/>
+<g transform="translate(372,236)"><g class="orbit"><path d="M-125.9 -45.8A134 134 0 0 1 0.0 -134.0" stroke="url(#m-brand)" stroke-width="3" stroke-linecap="round"/><circle cx="0" cy="-134" r="10" fill="#0891b2" opacity="0.28" filter="url(#m-glow)"/><circle cx="0" cy="-134" r="4.5" fill="#0891b2"/></g></g>
+<circle cx="372" cy="236" r="74" fill="url(#m-core)"/>
+<g class="pop" style="animation-delay:.2s"><circle cx="372" cy="236" r="52" fill="#f6f8fa" stroke="url(#m-brand)" stroke-width="2"/><path transform="translate(358.0,206.0) scale(1.1667)" d="M8.948 8.798v-1.43a6.7 6.7 0 0 1 .424-.018c3.922-.124 6.493 3.374 6.493 3.374s-2.774 3.851-5.75 3.851c-.398 0-.787-.062-1.158-.185v-4.346c1.528.185 1.837.857 2.747 2.385l2.04-1.714s-1.492-1.952-4-1.952a6.016 6.016 0 0 0-.796.035m0-4.735v2.138l.424-.027c5.45-.185 9.01 4.47 9.01 4.47s-4.08 4.964-8.33 4.964c-.37 0-.733-.035-1.095-.097v1.325c.3.035.61.062.91.062 3.957 0 6.82-2.023 9.593-4.408.459.371 2.34 1.263 2.73 1.652-2.633 2.208-8.772 3.984-12.253 3.984-.335 0-.653-.018-.971-.053v1.864H24V4.063zm0 10.326v1.131c-3.657-.654-4.673-4.46-4.673-4.46s1.758-1.944 4.673-2.262v1.237H8.94c-1.528-.186-2.73 1.245-2.73 1.245s.68 2.412 2.739 3.11M2.456 10.9s2.164-3.197 6.5-3.533V6.201C4.153 6.59 0 10.653 0 10.653s2.35 6.802 8.948 7.42v-1.237c-4.84-.6-6.492-5.936-6.492-5.936z" fill="#1f2328"/><text x="372" y="252" font-size="14" font-weight="700" text-anchor="middle" fill="#1f2328">A100 + L4</text><text x="372" y="269" font-size="11.5" text-anchor="middle" fill="#59636e">GPU nodes</text></g>
+<circle class="ping" cx="372" cy="236" r="52" stroke="#7c3aed" stroke-width="1.5"/>
+<g class="pop" style="animation-delay:0.35s">
+<circle cx="372.0" cy="102.0" r="30" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<circle class="act0" cx="372.0" cy="102.0" r="30" fill="#eef1f5" stroke="url(#m-brand)" stroke-width="2.2" opacity="0"/>
+<path transform="translate(360.0,90.0) scale(1.0000)" d="M0 4.935a.295.295 0 0 1 .09-.223.256.256 0 0 1 .201-.092h3.921c1.608.122 2.808.582 3.912 1.716 1.11 1.135 1.551 2.422 1.692 4.078.135 1.594-.516 2.974-1.62 4.108a5.42 5.42 0 0 1-1.818 1.28 5.316 5.316 0 0 1-2.166.431H.292a.28.28 0 0 1-.202-.092.315.315 0 0 1-.069-.104.322.322 0 0 1-.02-.123V4.935Zm2.508 8.84H4.05c.9 0 1.65-.326 2.244-.973a3.403 3.403 0 0 0 .891-2.39c0-.942-.3-1.737-.89-2.383a2.935 2.935 0 0 0-1.02-.734 2.88 2.88 0 0 0-1.225-.238H2.508zm12.064.062a.32.32 0 0 1 .028.311l-2.324 5.056c-.063.122-.153.18-.273.18h-.162c-.12 0-.21-.06-.276-.184l-2.28-4.993a.317.317 0 0 1 .033-.316 5.136 5.136 0 0 0 .961-3.17c-.002-.088.133-.123.168-.042l1.44 3.236h.098l1.494-3.354c.035-.078.16-.049.16.036 0 1.147.29 2.282.933 3.24zm1.196.728c-1.14-1.128-1.668-2.496-1.668-4.108 0-1.622.525-2.996 1.668-4.133a5.74 5.74 0 0 1 1.91-1.285 5.65 5.65 0 0 1 2.248-.423 5.692 5.692 0 0 1 3.94 1.503c.164.153.167.306.017.453l-1.269 1.31c-.14.128-.279.128-.408 0a3.21 3.21 0 0 0-2.199-.825c-.912 0-1.67.325-2.28.981a3.267 3.267 0 0 0-.87 2.345c0 .908.27 1.68.882 2.321a3.023 3.023 0 0 0 2.286.96 3.255 3.255 0 0 0 2.181-.776c.15-.129.291-.123.42.015l1.272 1.343c.141.141.135.285-.015.435a5.49 5.49 0 0 1-3.957 1.567 5.675 5.675 0 0 1-2.245-.415 5.795 5.795 0 0 1-1.913-1.27z" fill="#1f2328"/>
+<text x="372.0" y="42.0" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1f2328">Data</text><text x="372.0" y="60.0" font-size="12" text-anchor="middle" fill="#59636e">DVC</text>
+</g>
+<g class="pop" style="animation-delay:0.45s">
+<circle cx="488.0" cy="169.0" r="30" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<circle class="act1" cx="488.0" cy="169.0" r="30" fill="#eef1f5" stroke="url(#m-brand)" stroke-width="2.2" opacity="0"/>
+<g transform="translate(476.0,157.0) scale(1.0000)" fill="none" stroke="#1f2328" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></g>
+<text x="530.0" y="166.0" font-size="13.5" font-weight="700" text-anchor="start" fill="#1f2328">Fine-tune</text><text x="530.0" y="184.0" font-size="12" text-anchor="start" fill="#59636e">QLoRA with Unsloth</text>
+</g>
+<g class="pop" style="animation-delay:0.55s">
+<circle cx="488.0" cy="303.0" r="30" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<circle class="act2" cx="488.0" cy="303.0" r="30" fill="#eef1f5" stroke="url(#m-brand)" stroke-width="2.2" opacity="0"/>
+<g transform="translate(476.0,291.0) scale(1.0000)" fill="none" stroke="#1f2328" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M5 7h14M5 7l-3 6.5a3 3 0 0 0 6 0zM19 7l-3 6.5a3 3 0 0 0 6 0z"/></g>
+<text x="530.0" y="300.0" font-size="13.5" font-weight="700" text-anchor="start" fill="#1f2328">Evaluate</text><text x="530.0" y="318.0" font-size="12" text-anchor="start" fill="#59636e">paired significance tests</text>
+</g>
+<g class="pop" style="animation-delay:0.65s">
+<circle cx="372.0" cy="370.0" r="30" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<circle class="act3" cx="372.0" cy="370.0" r="30" fill="#eef1f5" stroke="url(#m-brand)" stroke-width="2.2" opacity="0"/>
+<path transform="translate(360.0,358.0) scale(1.0000)" d="M11.883.002a12.044 12.044 0 0 0-9.326 19.463l3.668-2.694A7.573 7.573 0 0 1 12.043 4.45v2.867l6.908-5.14A12.012 12.012 0 0 0 11.883.002zm9.562 4.533L17.777 7.23a7.573 7.573 0 0 1-5.818 12.322v-2.867l-6.908 5.14a12.046 12.046 0 0 0 16.394-17.29z" fill="#0194E2"/>
+<text x="372.0" y="422.0" font-size="13.5" font-weight="700" text-anchor="middle" fill="#1f2328">Track</text><text x="372.0" y="440.0" font-size="12" text-anchor="middle" fill="#59636e">MLflow</text>
+</g>
+<g class="pop" style="animation-delay:0.75s">
+<circle cx="256.0" cy="303.0" r="30" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<circle class="act4" cx="256.0" cy="303.0" r="30" fill="#eef1f5" stroke="url(#m-brand)" stroke-width="2.2" opacity="0"/>
+<g transform="translate(244.0,291.0) scale(1.0000)" fill="none" stroke="#1f2328" stroke-width="1.80" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="7" rx="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5"/><path d="M8 7.5h.01M8 16.5h.01"/></g>
+<text x="214.0" y="300.0" font-size="13.5" font-weight="700" text-anchor="end" fill="#1f2328">Serve</text><text x="214.0" y="318.0" font-size="12" text-anchor="end" fill="#59636e">Triton, OpenAI-compatible API</text>
+</g>
+<g class="pop" style="animation-delay:0.85s">
+<circle cx="256.0" cy="169.0" r="30" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.5"/>
+<circle class="act5" cx="256.0" cy="169.0" r="30" fill="#eef1f5" stroke="url(#m-brand)" stroke-width="2.2" opacity="0"/>
+<path transform="translate(244.0,157.0) scale(1.0000)" d="M12 0C5.373 0 0 5.372 0 12c0 6.627 5.373 12 12 12s12-5.373 12-12c0-6.628-5.373-12-12-12zm0 22.46c-1.885 0-3.414-1.26-3.414-2.814h6.828c0 1.553-1.528 2.813-3.414 2.813zm5.64-3.745H6.36v-2.046h11.28v2.046zm-.04-3.098H6.391c-.037-.043-.075-.086-.111-.13-1.155-1.401-1.427-2.133-1.69-2.879-.005-.025 1.4.287 2.395.511 0 0 .513.119 1.262.255-.72-.843-1.147-1.915-1.147-3.01 0-2.406 1.845-4.508 1.18-6.207.648.053 1.34 1.367 1.387 3.422.689-.951.977-2.69.977-3.755 0-1.103.727-2.385 1.454-2.429-.648 1.069.168 1.984.894 4.256.272.854.237 2.29.447 3.201.07-1.892.395-4.652 1.595-5.605-.529 1.2.079 2.702.494 3.424.671 1.164 1.078 2.047 1.078 3.716a4.642 4.642 0 01-1.11 2.996c.792-.149 1.34-.283 1.34-.283l2.573-.502s-.374 1.538-1.81 3.019z" fill="#E6522C"/>
+<text x="214.0" y="166.0" font-size="13.5" font-weight="700" text-anchor="end" fill="#1f2328">Observe</text><text x="214.0" y="184.0" font-size="12" text-anchor="end" fill="#59636e">Evidently, Langfuse, Prometheus</text>
+</g>
+<text class="fade-up" x="756" y="62" font-size="21" font-weight="700" fill="#1f2328">MLOps, in practice</text>
+<text class="fade-up" style="animation-delay:.08s" x="756" y="88" font-size="14" fill="#59636e">GPU infrastructure from data to a watched model.</text>
+<text class="fade-up" style="animation-delay:.08s" x="756" y="108" font-size="14" fill="#59636e">Hands-on practice and learning, on A100 and L4 GPUs.</text>
+<text class="fade-up" style="animation-delay:.2s" x="756" y="154" font-size="15" font-weight="700" fill="#1f2328">What I learned</text>
+<g class="fade-up" style="animation-delay:0.30s"><rect x="756" y="172" width="8" height="8" rx="2" fill="url(#m-brand)"/>
+<text x="776" y="182" font-size="13" fill="#59636e">A result counts only with a measured baseline, one change per</text>
+<text x="776" y="200" font-size="13" fill="#59636e">run and a paired significance test.</text>
+</g>
+<g class="fade-up" style="animation-delay:0.42s"><rect x="756" y="222" width="8" height="8" rx="2" fill="url(#m-brand)"/>
+<text x="776" y="232" font-size="13" fill="#59636e">A headless server GPU driver can leave out a library the</text>
+<text x="776" y="250" font-size="13" fill="#59636e">workload needs: I added only that one, pinned to the driver</text>
+<text x="776" y="268" font-size="13" fill="#59636e">version.</text>
+</g>
+<g class="fade-up" style="animation-delay:0.54s"><rect x="756" y="290" width="8" height="8" rx="2" fill="url(#m-brand)"/>
+<text x="776" y="300" font-size="13" fill="#59636e">Size GPU and memory from a busy window of real usage,</text>
+<text x="776" y="318" font-size="13" fill="#59636e">never from requests or a quiet day.</text>
+</g>
+<g class="fade-up" style="animation-delay:0.66s"><rect x="756" y="340" width="8" height="8" rx="2" fill="url(#m-brand)"/>
+<text x="776" y="350" font-size="13" fill="#59636e">Serving cost is part of the design: I priced 3-year serving</text>
+<text x="776" y="368" font-size="13" fill="#59636e">options for a model.</text>
+</g>
+<g class="fade-in" style="animation-delay:1.2s"><g transform="translate(756.0,404.0) scale(0.6250)" fill="none" stroke="#7c3aed" stroke-width="2.88" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></g><text x="778" y="416" font-size="13" font-weight="600" fill="#1f2328">Learning now: LLM serving with vLLM and model evaluation</text></g>
+</svg>

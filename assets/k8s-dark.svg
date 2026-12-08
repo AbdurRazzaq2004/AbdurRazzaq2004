@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="t d" fill="none">
+<title id="t">Dev platform moved from AWS to our own bare metal in 10 days</title>
+<desc id="d">Dev platform moved from AWS to our own bare metal in 10 days. Sized from measured AWS usage and cut over through Argo CD with zero pod restarts. Before: 14 nodes, GPU and CI pools included. After: 12-node HA RKE2 cluster, about 26 platform services; Later: an A100 passed through to a VM that joined as a GPU worker. Staging: 6-node HA cluster upgraded in four verified hops; Istio ambient mesh rolled out canary-first, v1.28 to v1.29 to v1.30 to v1.31 to v1.32.</desc>
+<style>
+text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif; }
+.mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace; }
+.fade-up { animation: fade-up .9s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.fade-in { animation: fade-in 1s ease both; }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.pop { animation: pop .7s cubic-bezier(.2,.9,.3,1.25) both; transform-box: fill-box; transform-origin: center; }
+@keyframes pop { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: none; } }
+.draw { stroke-dasharray: 100; animation: draw 1.8s cubic-bezier(.4,0,.2,1) both; }
+@keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.grow { animation: grow 1s cubic-bezier(.2,.7,.2,1) both; transform-box: fill-box; transform-origin: left center; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+.ping { animation: ping 2.4s cubic-bezier(0,0,.2,1) infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes ping { 0% { opacity: .55; transform: scale(1); } 80%, 100% { opacity: 0; transform: scale(2.6); } }
+.breathe { animation: breathe 3.2s ease-in-out infinite; }
+@keyframes breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.blink { animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.spin { animation: spin 9s linear infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.dash { stroke-dasharray: 4 8; animation: dash 1.2s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -12; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+@keyframes awslive { 0%, 52.50% { opacity: 1; } 60.00%, 94.17% { opacity: 0; } 100% { opacity: 1; } } .awslive { animation: awslive 12s ease-in-out infinite; }
+@keyframes retired { 0%, 56.67% { opacity: 0; } 60.83%, 94.17% { opacity: 1; } 100% { opacity: 0; } } .retired { animation: retired 12s ease-in-out infinite; }
+@keyframes fly { 0% { transform: translateX(0); opacity: 0; } 2% { opacity: 1; } 13% { transform: translateX(352px); opacity: 1; } 15%, 100% { transform: translateX(352px); opacity: 0; } } .fly { animation: fly 12s cubic-bezier(.5,0,.5,1) infinite; }
+@keyframes gpuj { 0%, 61.67% { opacity: 0; transform: scale(.6); } 65.83%, 94.17% { opacity: 1; transform: none; } 100% { opacity: 0; } } .gpuj { animation: gpuj 12s cubic-bezier(.2,.9,.3,1.25) infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes rp0 { 0%, 19.17% { opacity: 0; } 21.25%, 94.17% { opacity: 1; } 100% { opacity: 0; } } .rp0 { animation: rp0 12s linear infinite; }
+@keyframes rp1 { 0%, 22.17% { opacity: 0; } 24.25%, 94.17% { opacity: 1; } 100% { opacity: 0; } } .rp1 { animation: rp1 12s linear infinite; }
+@keyframes rp2 { 0%, 25.17% { opacity: 0; } 27.25%, 94.17% { opacity: 1; } 100% { opacity: 0; } } .rp2 { animation: rp2 12s linear infinite; }
+@keyframes rp3 { 0%, 28.17% { opacity: 0; } 30.25%, 94.17% { opacity: 1; } 100% { opacity: 0; } } .rp3 { animation: rp3 12s linear infinite; }
+@keyframes rp4 { 0%, 31.17% { opacity: 0; } 33.25%, 94.17% { opacity: 1; } 100% { opacity: 0; } } .rp4 { animation: rp4 12s linear infinite; }
+@keyframes rp5 { 0%, 34.17% { opacity: 0; } 36.25%, 94.17% { opacity: 1; } 100% { opacity: 0; } } .rp5 { animation: rp5 12s linear infinite; }
+@keyframes rp6 { 0%, 37.17% { opacity: 0; } 39.25%, 94.17% { opacity: 1; } 100% { opacity: 0; } } .rp6 { animation: rp6 12s linear infinite; }
+@keyframes rp7 { 0%, 40.17% { opacity: 0; } 42.25%, 94.17% { opacity: 1; } 100% { opacity: 0; } } .rp7 { animation: rp7 12s linear infinite; }
+@keyframes rp8 { 0%, 43.17% { opacity: 0; } 45.25%, 94.17% { opacity: 1; } 100% { opacity: 0; } } .rp8 { animation: rp8 12s linear infinite; }
+@keyframes rp9 { 0%, 46.17% { opacity: 0; } 48.25%, 94.17% { opacity: 1; } 100% { opacity: 0; } } .rp9 { animation: rp9 12s linear infinite; }
+@keyframes rp10 { 0%, 49.17% { opacity: 0; } 51.25%, 94.17% { opacity: 1; } 100% { opacity: 0; } } .rp10 { animation: rp10 12s linear infinite; }
+@keyframes rp11 { 0%, 52.17% { opacity: 0; } 54.25%, 94.17% { opacity: 1; } 100% { opacity: 0; } } .rp11 { animation: rp11 12s linear infinite; }</style>
+
+<defs><linearGradient id="k-brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#3b82f6"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+</defs>
+<rect x="0.5" y="0.5" width="1199.0" height="469.0" rx="16" fill="#0d1117" stroke="#30363d"/>
+
+<text class="fade-up" x="36" y="54" font-size="21" font-weight="700" fill="#e6edf3">Dev platform moved from AWS to our own bare metal in 10 days</text>
+<text class="fade-up" style="animation-delay:.1s" x="36" y="80" font-size="14" fill="#9da7b3">Sized from measured AWS usage and cut over through Argo CD with zero pod restarts</text>
+<g class="fade-up" style="animation-delay:.15s"><rect x="36" y="108" width="380" height="216" rx="14" fill="#161b22" stroke="#30363d"/>
+<text x="56" y="141" font-size="15" font-weight="700" fill="#e6edf3">AWS<tspan dx="8" font-size="13" font-weight="400" fill="#9da7b3">RKE2 on EC2</tspan></text>
+<rect x="55.0" y="158" width="62" height="42" rx="7" stroke="#6e7681" stroke-dasharray="4 4" fill="none"/>
+<rect x="125.0" y="158" width="62" height="42" rx="7" stroke="#6e7681" stroke-dasharray="4 4" fill="none"/>
+<rect x="195.0" y="158" width="62" height="42" rx="7" stroke="#6e7681" stroke-dasharray="4 4" fill="none"/>
+<rect x="265.0" y="158" width="62" height="42" rx="7" stroke="#6e7681" stroke-dasharray="4 4" fill="none"/>
+<rect x="335.0" y="158" width="62" height="42" rx="7" stroke="#6e7681" stroke-dasharray="4 4" fill="none"/>
+<rect x="55.0" y="208" width="62" height="42" rx="7" stroke="#6e7681" stroke-dasharray="4 4" fill="none"/>
+<rect x="125.0" y="208" width="62" height="42" rx="7" stroke="#6e7681" stroke-dasharray="4 4" fill="none"/>
+<rect x="195.0" y="208" width="62" height="42" rx="7" stroke="#6e7681" stroke-dasharray="4 4" fill="none"/>
+<rect x="265.0" y="208" width="62" height="42" rx="7" stroke="#6e7681" stroke-dasharray="4 4" fill="none"/>
+<rect x="335.0" y="208" width="62" height="42" rx="7" stroke="#6e7681" stroke-dasharray="4 4" fill="none"/>
+<rect x="55.0" y="258" width="62" height="42" rx="7" stroke="#6e7681" stroke-dasharray="4 4" fill="none"/>
+<rect x="125.0" y="258" width="62" height="42" rx="7" stroke="#6e7681" stroke-dasharray="4 4" fill="none"/>
+<rect x="195.0" y="258" width="62" height="42" rx="7" stroke="#6e7681" stroke-dasharray="4 4" fill="none"/>
+<rect x="265.0" y="258" width="62" height="42" rx="7" stroke="#6e7681" stroke-dasharray="4 4" fill="none"/>
+<g class="awslive" opacity="0">
+<rect x="55.0" y="158" width="62" height="42" rx="7" fill="#1c2128" stroke="#30363d"/>
+<rect x="67.0" y="175" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="81.0" y="175" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="95.0" y="175" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="125.0" y="158" width="62" height="42" rx="7" fill="#1c2128" stroke="#30363d"/>
+<rect x="137.0" y="175" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="151.0" y="175" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="165.0" y="175" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="195.0" y="158" width="62" height="42" rx="7" fill="#1c2128" stroke="#30363d"/>
+<rect x="207.0" y="175" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="221.0" y="175" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="235.0" y="175" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="265.0" y="158" width="62" height="42" rx="7" fill="#1c2128" stroke="#30363d"/>
+<rect x="277.0" y="175" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="291.0" y="175" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="305.0" y="175" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="335.0" y="158" width="62" height="42" rx="7" fill="#1c2128" stroke="#30363d"/>
+<rect x="347.0" y="175" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="361.0" y="175" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="375.0" y="175" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="55.0" y="208" width="62" height="42" rx="7" fill="#1c2128" stroke="#30363d"/>
+<rect x="67.0" y="225" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="81.0" y="225" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="95.0" y="225" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="125.0" y="208" width="62" height="42" rx="7" fill="#1c2128" stroke="#30363d"/>
+<rect x="137.0" y="225" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="151.0" y="225" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="165.0" y="225" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="195.0" y="208" width="62" height="42" rx="7" fill="#1c2128" stroke="#30363d"/>
+<rect x="207.0" y="225" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="221.0" y="225" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="235.0" y="225" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="265.0" y="208" width="62" height="42" rx="7" fill="#1c2128" stroke="#30363d"/>
+<rect x="277.0" y="225" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="291.0" y="225" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="305.0" y="225" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="335.0" y="208" width="62" height="42" rx="7" fill="#1c2128" stroke="#30363d"/>
+<rect x="347.0" y="225" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="361.0" y="225" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="375.0" y="225" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="55.0" y="258" width="62" height="42" rx="7" fill="#1c2128" stroke="#30363d"/>
+<rect x="67.0" y="275" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="81.0" y="275" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="95.0" y="275" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="125.0" y="258" width="62" height="42" rx="7" fill="#1c2128" stroke="#30363d"/>
+<rect x="137.0" y="275" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="151.0" y="275" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="165.0" y="275" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="195.0" y="258" width="62" height="42" rx="7" fill="#1c2128" stroke="#30363d"/>
+<rect x="207.0" y="275" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="221.0" y="275" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="235.0" y="275" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="265.0" y="258" width="62" height="42" rx="7" fill="#1c2128" stroke="#30363d"/>
+<rect x="277.0" y="275" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="291.0" y="275" width="8" height="8" rx="2" fill="#3b82f6"/>
+<rect x="305.0" y="275" width="8" height="8" rx="2" fill="#3b82f6"/>
+</g>
+<g class="retired"><rect x="336.6" y="124" width="59.4" height="24" rx="12" fill="none" stroke="#6e7681" stroke-dasharray="3 3"/><text x="366.3" y="140" font-size="12" font-weight="600" text-anchor="middle" fill="#9da7b3">retired</text></g>
+</g>
+<path class="dash" d="M422 214H550M650 214H778" stroke="#6e7681" stroke-width="2" stroke-linecap="round"/>
+<rect class="fly" style="animation-delay:0.80s" opacity="0" x="420" y="209" width="10" height="10" rx="2.5" fill="#22d3ee"/>
+<rect class="fly" style="animation-delay:1.22s" opacity="0" x="420" y="209" width="10" height="10" rx="2.5" fill="#22d3ee"/>
+<rect class="fly" style="animation-delay:1.64s" opacity="0" x="420" y="209" width="10" height="10" rx="2.5" fill="#22d3ee"/>
+<rect class="fly" style="animation-delay:2.06s" opacity="0" x="420" y="209" width="10" height="10" rx="2.5" fill="#22d3ee"/>
+<rect class="fly" style="animation-delay:2.48s" opacity="0" x="420" y="209" width="10" height="10" rx="2.5" fill="#22d3ee"/>
+<rect class="fly" style="animation-delay:2.90s" opacity="0" x="420" y="209" width="10" height="10" rx="2.5" fill="#22d3ee"/>
+<rect class="fly" style="animation-delay:3.32s" opacity="0" x="420" y="209" width="10" height="10" rx="2.5" fill="#22d3ee"/>
+<rect class="fly" style="animation-delay:3.74s" opacity="0" x="420" y="209" width="10" height="10" rx="2.5" fill="#22d3ee"/>
+<rect class="fly" style="animation-delay:4.16s" opacity="0" x="420" y="209" width="10" height="10" rx="2.5" fill="#22d3ee"/>
+<rect class="fly" style="animation-delay:4.58s" opacity="0" x="420" y="209" width="10" height="10" rx="2.5" fill="#22d3ee"/>
+<g class="pop" style="animation-delay:.3s"><circle cx="600" cy="214" r="38" fill="#161b22" stroke="url(#k-brand)" stroke-width="2"/><path transform="translate(583.0,197.0) scale(1.4167)" d="M12.581 0c.436.037.871.1 1.299.186 1.679.383 3.121 1.213 4.382 2.365 1.161 1.06 1.917 2.372 2.335 3.881.089.321.216.56.586.624.205.035.238.245.239.43.003.646.002 1.294.002 1.94l-.002 1.21c-.001.356-.116.479-.466.474-.211-.003-.293.119-.344.291-.146.489-.33.966-.552 1.426-.818 1.682-2.084 2.938-3.688 3.87-.077.045-.155.088-.233.131-.252.137-.258.146-.155.415.114.299.358.529.664.625.269.096.553.134.827.21a.672.672 0 0 1 .236.094c-.066.082-.156.067-.231.082-.36.073-.713.184-1.086.17a1.275 1.275 0 0 1-.438-.064c-.114-.045-.152-.006-.176.109a5.354 5.354 0 0 0-.084.92c-.015.617-.071 1.23-.112 1.844-.042.598-.018.651.558.842.281.094.563.187.842.286.069.024.15.038.192.117-.04.057-.098.035-.146.035-.493.003-.985.005-1.478.001-.524-.005-.806-.282-.845-.803-.055-.762-.12-1.524-.182-2.286a.947.947 0 0 0-.026-.12c-.079.455-.065.879-.084 1.298-.023.528-.008 1.057-.007 1.584 0 .27.086.388.335.483.359.135.711.295 1.114.262.141-.012.276.062.402.129.032.017.073.033.069.073-.004.043-.049.047-.084.045-.657-.019-1.317.065-1.972-.028-.323-.046-.533-.236-.631-.552-.094-.303-.114-.617-.137-.93-.046-.626-.078-1.253-.116-1.88a.222.222 0 0 0-.061-.171.282.282 0 0 0-.031.193c-.002.956-.002 1.911-.001 2.866 0 .388.123.575.494.708.481.172.976.298 1.47.423.11.028.225.047.242.192h-1.852c-.051-.01-.103-.022-.155-.03-.701-.1-1.001-.372-1.143-1.042l-.067-.331-.226-1.103c-.069.12-.118.25-.144.386-.083.399-.151.802-.243 1.2-.113.493-.444.763-.932.857l-.33.063H8.558c.057-.171.216-.185.355-.221.476-.127.96-.223 1.417-.409a.603.603 0 0 0 .397-.521c.058-.435.002-.865-.013-1.296a1.528 1.528 0 0 0-.078-.315.405.405 0 0 0-.071.207c-.026.296-.049.591-.075.886-.038.432-.273.716-.679.81a1.702 1.702 0 0 1-.37.045c-.557.003-1.115-.001-1.673-.005-.048 0-.109.019-.148-.065.178-.103.377-.168.582-.187a5.67 5.67 0 0 0 .939-.193c.42-.114.522-.249.512-.687-.023-.931-.091-1.86-.069-2.791.004-.184.001-.368.001-.551a2.387 2.387 0 0 0-.05.385 40.299 40.299 0 0 1-.186 2.623c-.052.513-.296.748-.804.805-.446.051-.889.002-1.332-.02-.108-.006-.234.012-.339-.064.043-.066.106-.07.16-.087.362-.115.725-.224 1.086-.344.246-.081.35-.235.355-.492a2.241 2.241 0 0 0-.003-.232 45.315 45.315 0 0 1-.105-2.149 5.487 5.487 0 0 0-.035-.478c-.024-.188-.131-.287-.295-.258-.505.092-.99-.006-1.473-.139-.059-.016-.134-.007-.178-.088a.986.986 0 0 1 .285-.09c.255-.052.507-.121.753-.208.312-.112.564-.347.695-.651.089-.203.056-.317-.112-.398-1.418-.683-2.512-1.73-3.391-3.017a8.152 8.152 0 0 1-1.123-2.447c-.067-.246-.156-.3-.383-.26-.306.053-.401.006-.535-.273v-3.49c.144-.303.205-.341.534-.329.235.01.247-.004.309-.242.396-1.508 1.082-2.861 2.171-3.988C6.9 1.42 8.523.631 10.34.203c.456-.108.922-.15 1.387-.203h.854Zm7.974 8.948a7.34 7.34 0 0 0-.048-.938 8.353 8.353 0 0 0-.099-.65c-.598-2.964-2.344-5.02-5.051-6.268-1.553-.715-3.21-.835-4.878-.511-3.248.633-5.396 2.583-6.539 5.652-.436 1.173-.495 2.406-.37 3.65.087.935.339 1.846.745 2.694.585 1.213 1.444 2.207 2.477 3.058.343.286.719.528 1.121.719.235.111.247.105.245-.146.006-.16.003-.32-.009-.48-.125-1.02-.142-2.045-.169-3.069a.392.392 0 0 0-.184-.353c-.385-.268-.713-.592-.921-1.019-.474-.97-.372-2.361.813-3.215.136-.097.217-.19.198-.373a1.724 1.724 0 0 1 .031-.442c.177-1.187.748-2.138 1.722-2.84.68-.492 1.442-.772 2.286-.782.483-.007.953.11 1.414.244 1.609.467 2.846 2.07 2.845 3.697a.64.64 0 0 0 .268.565c.463.371.821.83.943 1.426.22 1.077-.083 1.982-.979 2.634-.266.194-.347.406-.333.698.002.047 0 .095-.002.142l-.062 1.439c-.025.586-.138 1.165-.117 1.754.008.223.006.226.201.128a7.46 7.46 0 0 0 2.393-1.903c1.32-1.577 2.074-3.372 2.059-5.511ZM9.117 12.102c1.489.021 2.443-1.578 1.716-2.879a1.937 1.937 0 0 0-1.699-.991c-1.094-.004-1.954.822-1.958 1.881-.005 1.148.813 1.985 1.941 1.989Zm5.794 0c1.101.002 1.935-.823 1.935-1.917 0-1.091-.846-1.949-1.92-1.947-1.064.003-1.94.866-1.943 1.915-.003 1.105.831 1.948 1.928 1.949Zm-1.472 1.937c-.208.128-.407.277-.63.384-.536.257-1.063.257-1.579-.048-.158-.094-.308-.201-.464-.298-.047-.028-.092-.103-.15-.062-.044.03-.01.1-.001.151.037.179.064.362.082.544.027.565.293.992.742 1.31a.984.984 0 0 0 .791.186c.565-.119 1.025-.614 1.124-1.218.043-.266.005-.544.109-.803a.133.133 0 0 0-.024-.146Zm-8.78-4.92c-.012-1.102.143-2.055.54-2.961.633-1.443 1.642-2.553 2.98-3.374a.378.378 0 0 1 .459.067c.06.06.036.118.01.178a1.09 1.09 0 0 1-.48.51c-1.079.639-1.829 1.571-2.357 2.688a6.325 6.325 0 0 0-.618 2.986c.055 1.309.439 2.516 1.213 3.588.088.104.148.23.173.365.01.08.059.168-.031.228a.312.312 0 0 1-.288.041.502.502 0 0 1-.234-.185c-.72-.979-1.193-2.056-1.331-3.273-.036-.326-.004-.653-.036-.858ZM8.94 2.34a.373.373 0 0 1 .378-.382c.211.001.409.226.416.473.004.138-.309.39-.476.386-.189-.005-.318-.2-.318-.477Zm-.465 7.48a.609.609 0 0 1 .586-.631c.38-.003.671.271.675.633.004.356-.27.622-.639.621-.38-.002-.621-.241-.622-.623Zm6.496.623c-.381-.002-.625-.255-.621-.646a.635.635 0 0 1 .596-.613.656.656 0 0 1 .669.643c.001.354-.275.618-.644.616Z" fill="#EF7B4D"/></g>
+<circle class="spin" cx="600" cy="214" r="47" stroke="#3b82f6" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="6 9"/>
+<text x="600" y="288" font-size="13.5" font-weight="700" text-anchor="middle" fill="#e6edf3">Argo CD</text><text x="600" y="307" font-size="12.5" text-anchor="middle" fill="#9da7b3">zero pod restarts</text>
+<g class="fade-up" style="animation-delay:.25s"><rect x="784" y="108" width="380" height="216" rx="14" fill="#161b22" stroke="#30363d"/>
+<path transform="translate(804.0,127.0) scale(0.7500)" d="M17.963 14.6V9.324h1.222v4.204h2.14v1.07h-3.362zm-9.784-3.288l2.98-2.292c.281.228.56.458.841.687l-2.827 2.14.611.535 2.827-2.216c.281.228.56.458.841.688a295.83 295.83 0 0 1-2.827 2.216l.61.536 2.83-2.295-.001-1.986h1.223v4.204h2.216v1.07h-3.362v-1.987c-.995.763-1.987 1.529-2.981 2.292l-2.981-2.292c-.144.729-.653 1.36-1.312 1.694-.285.147-.597.24-.915.276-.183.022-.367.017-.551.017H3.516V9.325H5.69a2.544 2.544 0 0 1 1.563.557c.454.36.778.872.927 1.43m-3.516-.917v3.21l.953-.001a1.377 1.377 0 0 0 1.036-.523 1.74 1.74 0 0 0 .182-1.889 1.494 1.494 0 0 0-.976-.766c-.166-.04-.338-.03-.507-.032h-.688zM11.82 0h.337a11.94 11.94 0 0 1 5.405 1.373 12.101 12.101 0 0 1 4.126 3.557A11.93 11.93 0 0 1 24 11.82v.36a11.963 11.963 0 0 1-3.236 8.033A11.967 11.967 0 0 1 12.182 24h-.361a11.993 11.993 0 0 1-4.145-.806 12.04 12.04 0 0 1-4.274-2.836A12.057 12.057 0 0 1 .576 15.67 12.006 12.006 0 0 1 0 12.181v-.361a11.924 11.924 0 0 1 1.992-6.396 12.211 12.211 0 0 1 4.71-4.172A11.875 11.875 0 0 1 11.82 0m-.153 1.23a10.724 10.724 0 0 0-6.43 2.375 10.78 10.78 0 0 0-3.319 4.573 10.858 10.858 0 0 0 .193 8.12 10.788 10.788 0 0 0 3.546 4.421 10.698 10.698 0 0 0 4.786 1.946c1.456.209 2.955.124 4.376-.26a10.756 10.756 0 0 0 5.075-3.062 10.742 10.742 0 0 0 2.686-5.28 10.915 10.915 0 0 0-.122-4.682 10.77 10.77 0 0 0-7.098-7.626 10.78 10.78 0 0 0-3.693-.525z" fill="#007DB8"/>
+<text x="830" y="141" font-size="15" font-weight="700" fill="#e6edf3">Own server<tspan dx="8" font-size="13" font-weight="400" fill="#9da7b3">Dell R740, 16 KVM VMs</tspan></text>
+<g>
+<rect x="802.0" y="152" width="80" height="34" rx="7" fill="#1c2128" stroke="#3b82f6"/>
+<text x="809.0" y="166" font-size="10" font-weight="600" fill="#9da7b3">control plane</text>
+<g class="rp0"><rect x="810.0" y="172" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="822.0" y="172" width="8" height="8" rx="2" fill="#3b82f6"/></g>
+</g>
+<g>
+<rect x="890.0" y="152" width="80" height="34" rx="7" fill="#1c2128" stroke="#3b82f6"/>
+<text x="897.0" y="166" font-size="10" font-weight="600" fill="#9da7b3">control plane</text>
+<g class="rp1"><rect x="898.0" y="172" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="910.0" y="172" width="8" height="8" rx="2" fill="#3b82f6"/></g>
+</g>
+<g>
+<rect x="978.0" y="152" width="80" height="34" rx="7" fill="#1c2128" stroke="#3b82f6"/>
+<text x="985.0" y="166" font-size="10" font-weight="600" fill="#9da7b3">control plane</text>
+<g class="rp2"><rect x="986.0" y="172" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="998.0" y="172" width="8" height="8" rx="2" fill="#3b82f6"/></g>
+</g>
+<g>
+<rect x="1066.0" y="152" width="80" height="34" rx="7" fill="#1c2128" stroke="#30363d"/>
+<text x="1073.0" y="166" font-size="10" font-weight="600" fill="#9da7b3">app</text>
+<g class="rp3"><rect x="1074.0" y="172" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="1086.0" y="172" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="1098.0" y="172" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="1110.0" y="172" width="8" height="8" rx="2" fill="#3b82f6"/></g>
+</g>
+<g>
+<rect x="802.0" y="194" width="80" height="34" rx="7" fill="#1c2128" stroke="#30363d"/>
+<text x="809.0" y="208" font-size="10" font-weight="600" fill="#9da7b3">app</text>
+<g class="rp4"><rect x="810.0" y="214" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="822.0" y="214" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="834.0" y="214" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="846.0" y="214" width="8" height="8" rx="2" fill="#3b82f6"/></g>
+</g>
+<g>
+<rect x="890.0" y="194" width="80" height="34" rx="7" fill="#1c2128" stroke="#30363d"/>
+<text x="897.0" y="208" font-size="10" font-weight="600" fill="#9da7b3">app</text>
+<g class="rp5"><rect x="898.0" y="214" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="910.0" y="214" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="922.0" y="214" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="934.0" y="214" width="8" height="8" rx="2" fill="#3b82f6"/></g>
+</g>
+<g>
+<rect x="978.0" y="194" width="80" height="34" rx="7" fill="#1c2128" stroke="#30363d"/>
+<text x="985.0" y="208" font-size="10" font-weight="600" fill="#9da7b3">data</text>
+<g class="rp6"><rect x="986.0" y="214" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="998.0" y="214" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="1010.0" y="214" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="1022.0" y="214" width="8" height="8" rx="2" fill="#3b82f6"/></g>
+</g>
+<g>
+<rect x="1066.0" y="194" width="80" height="34" rx="7" fill="#1c2128" stroke="#30363d"/>
+<text x="1073.0" y="208" font-size="10" font-weight="600" fill="#9da7b3">data</text>
+<g class="rp7"><rect x="1074.0" y="214" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="1086.0" y="214" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="1098.0" y="214" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="1110.0" y="214" width="8" height="8" rx="2" fill="#3b82f6"/></g>
+</g>
+<g>
+<rect x="802.0" y="236" width="80" height="34" rx="7" fill="#1c2128" stroke="#30363d"/>
+<text x="809.0" y="250" font-size="10" font-weight="600" fill="#9da7b3">data</text>
+<g class="rp8"><rect x="810.0" y="256" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="822.0" y="256" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="834.0" y="256" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="846.0" y="256" width="8" height="8" rx="2" fill="#3b82f6"/></g>
+</g>
+<g>
+<rect x="890.0" y="236" width="80" height="34" rx="7" fill="#1c2128" stroke="#30363d"/>
+<text x="897.0" y="250" font-size="10" font-weight="600" fill="#9da7b3">monitoring</text>
+<g class="rp9"><rect x="898.0" y="256" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="910.0" y="256" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="922.0" y="256" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="934.0" y="256" width="8" height="8" rx="2" fill="#3b82f6"/></g>
+</g>
+<g>
+<rect x="978.0" y="236" width="80" height="34" rx="7" fill="#1c2128" stroke="#30363d"/>
+<text x="985.0" y="250" font-size="10" font-weight="600" fill="#9da7b3">CI runner</text>
+<g class="rp10"><rect x="986.0" y="256" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="998.0" y="256" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="1010.0" y="256" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="1022.0" y="256" width="8" height="8" rx="2" fill="#3b82f6"/></g>
+</g>
+<g>
+<rect x="1066.0" y="236" width="80" height="34" rx="7" fill="#1c2128" stroke="#30363d"/>
+<text x="1073.0" y="250" font-size="10" font-weight="600" fill="#9da7b3">CI runner</text>
+<g class="rp11"><rect x="1074.0" y="256" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="1086.0" y="256" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="1098.0" y="256" width="8" height="8" rx="2" fill="#3b82f6"/><rect x="1110.0" y="256" width="8" height="8" rx="2" fill="#3b82f6"/></g>
+</g>
+<g class="gpuj">
+<rect x="802.0" y="278" width="80" height="34" rx="7" fill="#1c2128" stroke="#a78bfa"/>
+<text x="809.0" y="292" font-size="10" font-weight="600" fill="#9da7b3">GPU, A100</text>
+<g><rect x="810.0" y="298" width="8" height="8" rx="2" fill="#a78bfa"/><rect x="822.0" y="298" width="8" height="8" rx="2" fill="#a78bfa"/><rect x="834.0" y="298" width="8" height="8" rx="2" fill="#a78bfa"/><rect x="846.0" y="298" width="8" height="8" rx="2" fill="#a78bfa"/></g>
+</g>
+</g>
+<g class="fade-in" style="animation-delay:.5s"><text x="38" y="350" font-size="12.5" fill="#9da7b3">14 nodes, GPU and CI pools included</text><text x="38" y="369" font-size="12.5" fill="#9da7b3">Retired after the move: 14 instances, 1,890 GiB EBS, 11 Elastic IPs</text></g>
+<g class="fade-in" style="animation-delay:.5s"><text x="786" y="350" font-size="12.5" fill="#9da7b3">12-node HA RKE2 cluster, about 26 platform services</text><text x="786" y="369" font-size="12.5" fill="#9da7b3">Later: an A100 passed through to a VM that joined as a GPU worker</text></g>
+<path d="M36 384H1164" stroke="#21262d"/>
+<text x="36" y="423" font-size="14" font-weight="700" fill="#e6edf3">Staging</text>
+<g class="pop" style="animation-delay:0.60s"><rect x="116.0" y="406" width="67.6" height="26" rx="13" fill="#161b22" stroke="#30363d"/><circle cx="131.0" cy="419" r="3" fill="#6e7681"/><text x="141.0" y="423.5" font-size="12.5" font-weight="600" fill="#e6edf3">v1.28</text></g>
+<path class="grow" style="animation-delay:0.75s" d="M188.6 419h14" stroke="#6e7681" stroke-width="1.5"/><path d="M199.6 415.5l4 3.5-4 3.5" stroke="#6e7681" stroke-width="1.5" fill="none"/>
+<g class="pop" style="animation-delay:0.90s"><rect x="209.6" y="406" width="67.6" height="26" rx="13" fill="#161b22" stroke="#3fb950"/><g transform="translate(218.6,413.0) scale(0.5000)" fill="none" stroke="#3fb950" stroke-width="4.80" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g><text x="234.6" y="423.5" font-size="12.5" font-weight="600" fill="#e6edf3">v1.29</text></g>
+<path class="grow" style="animation-delay:1.05s" d="M282.3 419h14" stroke="#6e7681" stroke-width="1.5"/><path d="M293.3 415.5l4 3.5-4 3.5" stroke="#6e7681" stroke-width="1.5" fill="none"/>
+<g class="pop" style="animation-delay:1.20s"><rect x="303.3" y="406" width="67.6" height="26" rx="13" fill="#161b22" stroke="#3fb950"/><g transform="translate(312.3,413.0) scale(0.5000)" fill="none" stroke="#3fb950" stroke-width="4.80" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g><text x="328.3" y="423.5" font-size="12.5" font-weight="600" fill="#e6edf3">v1.30</text></g>
+<path class="grow" style="animation-delay:1.35s" d="M375.9 419h14" stroke="#6e7681" stroke-width="1.5"/><path d="M386.9 415.5l4 3.5-4 3.5" stroke="#6e7681" stroke-width="1.5" fill="none"/>
+<g class="pop" style="animation-delay:1.50s"><rect x="396.9" y="406" width="67.6" height="26" rx="13" fill="#161b22" stroke="#3fb950"/><g transform="translate(405.9,413.0) scale(0.5000)" fill="none" stroke="#3fb950" stroke-width="4.80" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g><text x="421.9" y="423.5" font-size="12.5" font-weight="600" fill="#e6edf3">v1.31</text></g>
+<path class="grow" style="animation-delay:1.65s" d="M469.5 419h14" stroke="#6e7681" stroke-width="1.5"/><path d="M480.5 415.5l4 3.5-4 3.5" stroke="#6e7681" stroke-width="1.5" fill="none"/>
+<g class="pop" style="animation-delay:1.80s"><rect x="490.5" y="406" width="67.6" height="26" rx="13" fill="#161b22" stroke="#3fb950"/><g transform="translate(499.5,413.0) scale(0.5000)" fill="none" stroke="#3fb950" stroke-width="4.80" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g><text x="515.5" y="423.5" font-size="12.5" font-weight="600" fill="#e6edf3">v1.32</text></g>
+<text class="fade-in" style="animation-delay:2s" x="576.2" y="423" font-size="12.5" fill="#9da7b3">6-node HA cluster upgraded in four verified hops; Istio ambient mesh rolled out canary-first</text>
+</svg>

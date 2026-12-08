@@ -1,0 +1,31 @@
+# Proves the committed cards match their sources, the daily renderer works, and nothing unsafe ships.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Designed cards match their sources
+        run: |
+          python3 scripts/static_cards.py
+          git diff --exit-code -- assets
+
+      - name: Daily cards render from the fixture
+        run: python3 scripts/live_cards.py --load scripts/data/fixture.json --out "$RUNNER_TEMP/dist"
+
+      - name: Content and safety checks
+        run: python3 scripts/check.py assets "$RUNNER_TEMP/dist"

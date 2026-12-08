@@ -1,0 +1,635 @@
+{
+  "name": "Abdur Razzaq",
+  "title": "DevSecOps Engineer",
+  "tagline": "Kubernetes \u00b7 Secure CI/CD \u00b7 AWS & on-prem \u00b7 MLOps in practice",
+  "status": "Building and securing Kubernetes platforms",
+  "pills": [
+    [
+      "kubernetes",
+      "RKE2 \u00b7 Argo CD"
+    ],
+    [
+      "vault",
+      "Vault + ESO"
+    ],
+    [
+      "istio",
+      "Istio ambient"
+    ],
+    [
+      "nvidia",
+      "A100 \u00b7 L4 GPUs"
+    ]
+  ],
+  "terminal": {
+    "title": "abdur@platform: ~/verify",
+    "lines": [
+      [
+        "cmd",
+        "helm template . | diff -u live.yaml -"
+      ],
+      [
+        "out",
+        "only the intended change"
+      ],
+      [
+        "cmd",
+        "kubectl auth can-i get secrets --as=$KEDA_SA"
+      ],
+      [
+        "out",
+        "no"
+      ],
+      [
+        "cmd",
+        "trivy image --no-progress $IMAGES"
+      ],
+      [
+        "out",
+        "44/44 images scanned"
+      ],
+      [
+        "cmd",
+        "curl -d @test-alert.json $AM/api/v2/alerts"
+      ],
+      [
+        "out",
+        "in chat: firing, then resolved"
+      ]
+    ]
+  },
+  "impact": [
+    {
+      "label": "CI time cut",
+      "from": 0,
+      "to": 65,
+      "unit": "%",
+      "desc": "At AntonX: parallel GitHub Actions jobs and dependency caching"
+    },
+    {
+      "label": "Token-mount findings",
+      "from": 41,
+      "to": 0,
+      "unit": "",
+      "prefix": "41 \u2192",
+      "desc": "Unneeded API tokens removed from pod specs, with no restarts"
+    },
+    {
+      "label": "Full rebuild from code",
+      "from": 0,
+      "to": 3,
+      "unit": "hours",
+      "desc": "About 3 hours for every VM and the cluster, after a power cut"
+    },
+    {
+      "label": "Firing alerts",
+      "from": 37,
+      "to": 4,
+      "unit": "",
+      "prefix": "37 \u2192",
+      "desc": "False positives removed after a 10-day silent outage was fixed"
+    }
+  ],
+  "pipeline": {
+    "title": "One gated path from pull request to a verified rollout",
+    "subtitle": "Scanned, built, promoted by pull request, then checked on the running system",
+    "pills": [
+      [
+        "githubactions",
+        "Reusable workflows"
+      ],
+      [
+        "git",
+        "SHA-pinned actions"
+      ],
+      [
+        "kubernetes",
+        "Self-hosted runners"
+      ]
+    ],
+    "stages": [
+      [
+        "githubactions",
+        "Pull request",
+        "ARC runners",
+        false
+      ],
+      [
+        "key",
+        "Secret scan",
+        "Gitleaks",
+        true
+      ],
+      [
+        "gauge",
+        "Quality gate",
+        "SonarQube",
+        true
+      ],
+      [
+        "trivy",
+        "Vulnerability scan",
+        "Trivy",
+        true
+      ],
+      [
+        "harbor",
+        "Image push",
+        "Harbor",
+        false
+      ],
+      [
+        "pr",
+        "Promote",
+        "by pull request",
+        false
+      ],
+      [
+        "argo",
+        "Deploy",
+        "Argo CD",
+        false
+      ],
+      [
+        "check",
+        "Verify live",
+        "after rollout",
+        false
+      ]
+    ],
+    "legend": "Gate: a finding fails the build"
+  },
+  "security": {
+    "title": "Security in layers",
+    "subtitle": "From the host firewall to admission and RBAC, with secrets in Vault at the core",
+    "rings": [
+      "Host firewall",
+      "mTLS mesh",
+      "NetworkPolicy",
+      "Admission",
+      "RBAC"
+    ],
+    "items": [
+      [
+        "All application secrets in Vault",
+        "Synced into the cluster by External Secrets"
+      ],
+      [
+        "Pod Security Admission and NetworkPolicy",
+        "Enforced namespace by namespace, with zero downtime"
+      ],
+      [
+        "Host firewalls and audit logging on 13 hosts",
+        "Each rollout with a timed automatic rollback"
+      ],
+      [
+        "Least privilege, enforced at admission",
+        "A developer's exec limited to their own pods; token findings 41 to 0"
+      ],
+      [
+        "Security gates in shared CI workflows",
+        "Gitleaks, Trivy and SonarQube in SHA-pinned reusable workflows"
+      ],
+      [
+        "Tested, not assumed",
+        "CIS benchmarks, a security assessment and a Kali pentest"
+      ]
+    ],
+    "legend": [
+      "Blocked request",
+      "Continuous scanning"
+    ]
+  },
+  "k8s": {
+    "title": "Dev platform moved from AWS to our own bare metal in 10 days",
+    "subtitle": "Sized from measured AWS usage and cut over through Argo CD with zero pod restarts",
+    "left": {
+      "name": "AWS",
+      "meta": "RKE2 on EC2",
+      "nodes": 14,
+      "caption": [
+        "14 nodes, GPU and CI pools included",
+        "Retired after the move: 14 instances, 1,890 GiB EBS, 11 Elastic IPs"
+      ]
+    },
+    "right": {
+      "name": "Own server",
+      "meta": "Dell R740, 16 KVM VMs",
+      "nodes": [
+        "control plane",
+        "control plane",
+        "control plane",
+        "app",
+        "app",
+        "app",
+        "data",
+        "data",
+        "data",
+        "monitoring",
+        "CI runner",
+        "CI runner"
+      ],
+      "joined": "GPU, A100",
+      "caption": [
+        "12-node HA RKE2 cluster, about 26 platform services",
+        "Later: an A100 passed through to a VM that joined as a GPU worker"
+      ]
+    },
+    "hub": [
+      "Argo CD",
+      "zero pod restarts"
+    ],
+    "staging": {
+      "label": "Staging",
+      "text": "6-node HA cluster upgraded in four verified hops; Istio ambient mesh rolled out canary-first",
+      "hops": [
+        "v1.28",
+        "v1.29",
+        "v1.30",
+        "v1.31",
+        "v1.32"
+      ]
+    }
+  },
+  "mlops": {
+    "title": "MLOps, in practice: GPU infrastructure from data to a watched model.",
+    "subtitle": "Hands-on practice and learning, on A100 and L4 GPUs.",
+    "center": [
+      "A100 + L4",
+      "GPU nodes"
+    ],
+    "stages": [
+      [
+        "dvc",
+        "Data",
+        "DVC"
+      ],
+      [
+        "tune",
+        "Fine-tune",
+        "QLoRA with Unsloth"
+      ],
+      [
+        "scale",
+        "Evaluate",
+        "paired significance tests"
+      ],
+      [
+        "mlflow",
+        "Track",
+        "MLflow"
+      ],
+      [
+        "serve",
+        "Serve",
+        "Triton, OpenAI-compatible API"
+      ],
+      [
+        "prometheus",
+        "Observe",
+        "Evidently, Langfuse, Prometheus"
+      ]
+    ],
+    "learned_title": "What I learned",
+    "learned": [
+      "A result counts only with a measured baseline, one change per run and a paired significance test.",
+      "A headless server GPU driver can leave out a library the workload needs: I added only that one, pinned to the driver version.",
+      "Size GPU and memory from a busy window of real usage, never from requests or a quiet day.",
+      "Serving cost is part of the design: I priced 3-year serving options for a model."
+    ],
+    "now": "Learning now: LLM serving with vLLM and model evaluation"
+  },
+  "journey": {
+    "title": "Journey",
+    "subtitle": "From a computer science degree to DevSecOps engineer",
+    "start": "2021-01",
+    "lanes": [
+      {
+        "name": "Golden Gate Innovations",
+        "role": "DevSecOps Engineer",
+        "from": "2026-04",
+        "to": "now",
+        "kind": "work"
+      },
+      {
+        "name": "AntonX",
+        "role": "DevOps Engineer",
+        "from": "2025-10",
+        "to": "2026-04",
+        "kind": "work"
+      },
+      {
+        "name": "VisionBotix",
+        "role": "DevOps Engineer",
+        "from": "2024-04",
+        "to": "2025-04",
+        "kind": "work"
+      },
+      {
+        "name": "KUST",
+        "role": "BS Computer Science",
+        "from": "2021-09",
+        "to": "2025-06",
+        "kind": "edu",
+        "dates": "2021 to 2025"
+      }
+    ],
+    "milestones": [
+      [
+        "2023-04",
+        "AWS Cloud Quest: Cloud Practitioner"
+      ],
+      [
+        "2023-11",
+        "AWS Cloud Quest: Solutions Architect"
+      ],
+      [
+        "2026-10",
+        "Dev moved to own server"
+      ],
+      [
+        "2026-11",
+        "5 PRs to Nextcloud Talk"
+      ]
+    ]
+  },
+  "stack": [
+    [
+      "Kubernetes",
+      [
+        [
+          "kubernetes",
+          "RKE2"
+        ],
+        [
+          null,
+          "Amazon EKS"
+        ],
+        [
+          null,
+          "Azure AKS"
+        ],
+        [
+          "helm",
+          "Helm"
+        ],
+        [
+          "istio",
+          "Istio ambient"
+        ],
+        [
+          "docker",
+          "Docker"
+        ],
+        [
+          "containerd",
+          "containerd"
+        ]
+      ]
+    ],
+    [
+      "Cloud and metal",
+      [
+        [
+          null,
+          "AWS"
+        ],
+        [
+          null,
+          "Azure"
+        ],
+        [
+          "huawei",
+          "Huawei Cloud"
+        ],
+        [
+          "ubuntu",
+          "Ubuntu"
+        ],
+        [
+          "qemu",
+          "KVM / libvirt"
+        ],
+        [
+          "dell",
+          "PowerEdge"
+        ],
+        [
+          "truenas",
+          "TrueNAS / ZFS"
+        ],
+        [
+          "nvidia",
+          "A100, L4"
+        ]
+      ]
+    ],
+    [
+      "Delivery",
+      [
+        [
+          "githubactions",
+          "GitHub Actions"
+        ],
+        [
+          "gitlab",
+          "GitLab CE"
+        ],
+        [
+          "argo",
+          "Argo CD"
+        ],
+        [
+          "jenkins",
+          "Jenkins"
+        ],
+        [
+          "harbor",
+          "Harbor"
+        ],
+        [
+          null,
+          "SonarQube"
+        ]
+      ]
+    ],
+    [
+      "Automation",
+      [
+        [
+          "ansible",
+          "Ansible"
+        ],
+        [
+          "terraform",
+          "Terraform"
+        ],
+        [
+          null,
+          "CloudFormation"
+        ],
+        [
+          "gnubash",
+          "Bash"
+        ],
+        [
+          "python",
+          "Python"
+        ],
+        [
+          "git",
+          "Git"
+        ]
+      ]
+    ],
+    [
+      "Security",
+      [
+        [
+          "vault",
+          "Vault"
+        ],
+        [
+          null,
+          "External Secrets"
+        ],
+        [
+          "trivy",
+          "Trivy"
+        ],
+        [
+          null,
+          "Gitleaks"
+        ],
+        [
+          null,
+          "Semgrep"
+        ],
+        [
+          null,
+          "kube-bench"
+        ],
+        [
+          "kalilinux",
+          "Kali Linux"
+        ],
+        [
+          "keycloak",
+          "Keycloak"
+        ],
+        [
+          "authelia",
+          "Authelia"
+        ]
+      ]
+    ],
+    [
+      "Networking",
+      [
+        [
+          "haproxy",
+          "HAProxy"
+        ],
+        [
+          null,
+          "Keepalived"
+        ],
+        [
+          "wireguard",
+          "WireGuard"
+        ],
+        [
+          null,
+          "nftables"
+        ],
+        [
+          null,
+          "cert-manager"
+        ]
+      ]
+    ],
+    [
+      "Observability",
+      [
+        [
+          "prometheus",
+          "Prometheus"
+        ],
+        [
+          "grafana",
+          "Grafana"
+        ],
+        [
+          null,
+          "Loki"
+        ],
+        [
+          "opentelemetry",
+          "OpenTelemetry"
+        ],
+        [
+          "jaeger",
+          "Jaeger"
+        ]
+      ]
+    ],
+    [
+      "Data and MLOps",
+      [
+        [
+          "apachekafka",
+          "Kafka"
+        ],
+        [
+          "apacheflink",
+          "Flink"
+        ],
+        [
+          "apachespark",
+          "Spark"
+        ],
+        [
+          "postgresql",
+          "PostgreSQL"
+        ],
+        [
+          "clickhouse",
+          "ClickHouse"
+        ],
+        [
+          "qdrant",
+          "Qdrant"
+        ],
+        [
+          "neo4j",
+          "Neo4j"
+        ],
+        [
+          "minio",
+          "MinIO"
+        ],
+        [
+          "redis",
+          "Redis"
+        ],
+        [
+          "mlflow",
+          "MLflow"
+        ],
+        [
+          "dvc",
+          "DVC"
+        ],
+        [
+          "nvidia",
+          "Triton"
+        ]
+      ]
+    ]
+  ],
+  "footer": {
+    "motto": "Research it. Plan it. Measure the risk. Then ship it.",
+    "sign": "Abdur Razzaq, DevSecOps Engineer"
+  },
+  "button": "Connect on LinkedIn"
+}
