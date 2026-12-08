@@ -34,44 +34,56 @@ def pill(x, y, label, t, slug=None, h=30, size=13, cls="pop", delay=0.0, fill=No
 
 
 # ---------------------------------------------------------------- hero
-# The name is drawn as tinted glass: a vertical body gradient, a gloss on its upper half, a lit top-left rim and a
-# shaded lower-right rim (the glyph alpha shifted by about 1 px), a soft shadow, and a light sheen that crosses it
-# every few seconds. The sheen rests outside the glyphs, so with animation off the name is still and complete.
-# The background glows use the same blue family as the glass.
+# The name is drawn as tinted glass, all in vector so it stays sharp at any screen density: a vertical body
+# gradient, a gloss on the upper half that ends in a crisp reflection line, a lit rim on every upward-facing edge and a
+# bright caustic on the downward-facing edges near the baseline (each one the glyphs minus a copy shifted by 1.3
+# units, as a vector mask), and a glint (a bright band and a thin streak) that crosses it every few seconds.
+# Only the shadow behind the name is blurred; the glyphs themselves never pass through a filter (a filtered name was
+# rasterized soft on Retina screens). The sheen rests outside the glyphs, so with animation off the name is still
+# and complete. The background glows use the same blue family as the glass.
 GLASS = {
-    "light": {"body": (("0", "#4277de"), (".52", "#163886"), ("1", "#2b5fc8")), "gloss": .5,
-              "rim": .75, "shade": "#061a4a", "shade_op": .35, "shadow": "#0b2a6b", "shadow_op": .2, "blur": 2.5, "dy": 3,
-              "sheen": .6, "blobs": ("#2f6fe0", "#7fb0f5", "#1e4fb8"), "glow": .28},
-    "dark": {"body": (("0", "#ffffff"), (".52", "#cddcf2"), ("1", "#a9c3ea")), "gloss": .35,
-             "rim": .95, "shade": "#3e5f95", "shade_op": .42, "shadow": "#5b8fe0", "shadow_op": .16, "blur": 6, "dy": 0,
-             "sheen": .85, "blobs": ("#2f6fe0", "#5b8fe0", "#1e4fb8"), "glow": .38},
+    "light": {"body": (("0", "#4277de"), (".52", "#163886"), ("1", "#2b5fc8")), "gloss": .55, "gloss_line": .16,
+              "rim": .9, "caustic": "#a6c8ff", "caustic_op": .75, "shadow": "#0b2a6b", "shadow_op": .28, "blur": 2, "dy": 2.5,
+              "sheen": .8, "blobs": ("#2f6fe0", "#7fb0f5", "#1e4fb8"), "glow": .28},
+    "dark": {"body": (("0", "#ffffff"), (".40", "#eef4fe"), (".42", "#c0d3f3"), ("1", "#8aaee6")), "gloss": .6, "gloss_line": .45,
+             "rim": .95, "caustic": "#ffffff", "caustic_op": .85, "shadow": "#000000", "shadow_op": .6, "blur": 1.5, "dy": 2,
+             "sheen": 1, "blobs": ("#2f6fe0", "#5b8fe0", "#1e4fb8"), "glow": .38},
 }
 
 
 def glass_name(theme, name, nx, ny):
     """(defs, body) for the name in glass, baseline at ny, 64 px, starting at nx."""
     g = GLASS[theme]
-    top, mid, bot = ny - 48, ny - 18, ny + 14
-    d = [f'<text id="nm" x="{nx}" y="{ny}" font-size="64" font-weight="800" letter-spacing="-1.5">{esc(name)}</text>',
+    top, line, bot = ny - 48, ny - 23, ny + 14
+    d = [f'<text id="nm" x="{nx}" y="{ny}" font-size="64" font-weight="800" letter-spacing="-1.5" '
+         f'text-rendering="geometricPrecision">{esc(name)}</text>',
          '<clipPath id="nmc"><use href="#nm"/></clipPath>',
          f'<linearGradient id="gbody" gradientUnits="userSpaceOnUse" x1="0" y1="{top}" x2="0" y2="{bot}">'
          + "".join(f'<stop offset="{o}" stop-color="{c}"/>' for o, c in g["body"]) + '</linearGradient>',
-         f'<linearGradient id="ggloss" gradientUnits="userSpaceOnUse" x1="0" y1="{top}" x2="0" y2="{mid}">'
-         f'<stop offset="0" stop-color="#fff" stop-opacity="{g["gloss"]}"/><stop offset=".75" stop-color="#fff" stop-opacity="{g["gloss"] * .25:.3f}"/>'
-         '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>',
+         f'<linearGradient id="ggloss" gradientUnits="userSpaceOnUse" x1="0" y1="{top}" x2="0" y2="{line}">'
+         f'<stop offset="0" stop-color="#fff" stop-opacity="{g["gloss"]}"/>'
+         f'<stop offset="1" stop-color="#fff" stop-opacity="{g["gloss_line"]}"/></linearGradient>',
+         f'<linearGradient id="grim" gradientUnits="userSpaceOnUse" x1="0" y1="{top}" x2="0" y2="{bot}">'
+         f'<stop offset="0" stop-color="#fff" stop-opacity="{g["rim"]}"/><stop offset=".55" stop-color="#fff" stop-opacity="{g["rim"] * .45:.3f}"/>'
+         f'<stop offset="1" stop-color="#fff" stop-opacity="{g["rim"] * .2:.3f}"/></linearGradient>',
+         f'<linearGradient id="gcaus" gradientUnits="userSpaceOnUse" x1="0" y1="{top}" x2="0" y2="{bot}">'
+         f'<stop offset=".66" stop-color="{g["caustic"]}" stop-opacity="0"/>'
+         f'<stop offset="1" stop-color="{g["caustic"]}" stop-opacity="{g["caustic_op"]}"/></linearGradient>',
+         *(f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="{nx - 20}" y="{top - 20}" width="560" height="{bot - top + 40}">'
+           f'<use href="#nm" fill="#fff"/><use href="#nm" fill="#000" transform="translate(0 {sh})"/></mask>'
+           for mid, sh in (("mtop", 1.3), ("mbot", -1.3))),
          '<linearGradient id="gsheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
-         f'<stop offset=".5" stop-color="#fff" stop-opacity="{g["sheen"]}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>',
-         f'<filter id="glass" filterUnits="userSpaceOnUse" x="{nx - 24}" y="{top - 22}" width="560" height="{bot - top + 46}" color-interpolation-filters="sRGB">'
-         f'<feGaussianBlur in="SourceAlpha" stdDeviation="{g["blur"]}" result="b"/><feOffset in="b" dy="{g["dy"]}" result="bo"/>'
-         f'<feFlood flood-color="{g["shadow"]}" flood-opacity="{g["shadow_op"]}"/><feComposite in2="bo" operator="in" result="sh"/>'
-         '<feOffset in="SourceAlpha" dx=".6" dy="1.1" result="dn"/><feComposite in="SourceAlpha" in2="dn" operator="out" result="te"/>'
-         f'<feFlood flood-color="#fff" flood-opacity="{g["rim"]}"/><feComposite in2="te" operator="in" result="rt"/>'
-         '<feOffset in="SourceAlpha" dx="-.5" dy="-1.1" result="up"/><feComposite in="SourceAlpha" in2="up" operator="out" result="be"/>'
-         f'<feFlood flood-color="{g["shade"]}" flood-opacity="{g["shade_op"]}"/><feComposite in2="be" operator="in" result="rb"/>'
-         '<feMerge><feMergeNode in="sh"/><feMergeNode in="SourceGraphic"/><feMergeNode in="rb"/><feMergeNode in="rt"/></feMerge></filter>']
-    b = ('<g filter="url(#glass)"><use href="#nm" fill="url(#gbody)"/>'
-         f'<rect x="{nx - 10}" y="{top - 4}" width="500" height="{mid - top + 4}" fill="url(#ggloss)" clip-path="url(#nmc)"/></g>'
-         f'<g clip-path="url(#nmc)"><path class="sheen" d="M{nx - 120} {top - 8}h70l-34 {bot - top + 16}h-70z" fill="url(#gsheen)"/></g>')
+         f'<stop offset=".3" stop-color="#fff" stop-opacity="{g["sheen"] * .35:.3f}"/><stop offset=".5" stop-color="#fff" stop-opacity="{g["sheen"]}"/>'
+         f'<stop offset=".7" stop-color="#fff" stop-opacity="{g["sheen"] * .35:.3f}"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>',
+         f'<filter id="nmsh" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="{g["blur"]}"/></filter>']
+    b = (f'<use href="#nm" transform="translate(0 {g["dy"]})" fill="{g["shadow"]}" fill-opacity="{g["shadow_op"]}" filter="url(#nmsh)"/>'
+         '<use href="#nm" fill="url(#gbody)"/>'
+         '<g clip-path="url(#nmc)">'
+         f'<rect x="{nx - 10}" y="{top - 6}" width="500" height="{line - top + 6}" fill="url(#ggloss)"/>'
+         f'<rect x="{nx - 10}" y="{top - 6}" width="500" height="{bot - top + 12}" fill="url(#grim)" mask="url(#mtop)"/>'
+         f'<rect x="{nx - 10}" y="{top - 6}" width="500" height="{bot - top + 12}" fill="url(#gcaus)" mask="url(#mbot)"/>'
+         f'<g class="sheen"><path d="M{nx - 120} {top - 8}h36l-34 {bot - top + 16}h-36z" fill="url(#gsheen)"/>'
+         f'<path d="M{nx - 76} {top - 8}h10l-34 {bot - top + 16}h-10z" fill="url(#gsheen)" opacity=".8"/></g></g>')
     return "\n".join(d), b
 
 
